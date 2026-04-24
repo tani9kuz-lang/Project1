@@ -1,14 +1,13 @@
 import java.util.Arrays;
 
 public class EmployeeBook {
-    static private Employee[] book = new Employee[10];
+    static Employee[] book = new Employee[10];
 
-    public static void addEmployeeToList(Employee newEmployee) {
-        if (newEmployee == null);
+    public boolean addEmployeeToList(Employee newEmployee) {
+        if (newEmployee == null) return false;
         for (int i = 0; i < book.length; i++) {
-            if (book[i] == null) {
+            if (book[i] == null);{
                 book[i] = newEmployee;
-                System.out.println(Arrays.toString(book));
                 break;
             }
         }

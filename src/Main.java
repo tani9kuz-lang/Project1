@@ -16,8 +16,7 @@ public class Main {
         Employee person8 = null;
 
         System.out.println(person1);
-        EmployeeBook.addEmployeeToList(person2);
-
+        EmployeeBook.addEmployeeToList(person1);
 
     }
 }
