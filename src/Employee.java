@@ -1,3 +1,4 @@
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
@@ -5,7 +6,7 @@ public class Employee {
     private String name;
     private int department;
     private int salary;
-    private int id;
+    private final int id;
     private static int counter = 0;
 
     public Employee(String name, int department, int salary) {
@@ -17,15 +18,15 @@ public class Employee {
 
     //Getter's
     public String getName() {
-        return this.name;
+        return name;
     }
 
     public int getDepartment() {
-        return this.department;
+        return department;
     }
 
     public int getSalary() {
-        return this.salary;
+        return salary;
     }
 
     public int getId() {
@@ -50,17 +51,21 @@ public class Employee {
         }
 
         Employee employee = (Employee) o;
-        return salary == employee.salary;
+        return Objects.equals(salary, employee.salary);
     }
 
     @Override
     public String toString() {
-        id++;
-        return "Id: " + id + " Ф.И.О.: " + name + " Отдел: " + department + " Зарплата: " + salary;
+        return "Id: " + this.id + " Ф.И.О.: " + this.name + " Отдел: " + this.department + " Зарплата: " + this.salary;
     }
 
     public void printShortInfo() {
         System.out.println(name + salary);
+    }
+
+    @Override
+    public int hashCode(){
+        return Integer.hashCode(salary);
     }
 
 }

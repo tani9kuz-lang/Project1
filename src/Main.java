@@ -1,22 +1,41 @@
-import java.util.Arrays;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
 
     public static void main(String[] args) {
 
-        Employee person1 = new Employee("Иванов Иван Иваночич", 1, 320);
-        Employee person2 = new Employee("Петров Петр Петрович", 2, 290);
-        Employee person3 = new Employee("Иванова Галина Ивановна", 2, 330);
-        Employee person4 = new Employee("Жуковский Василий Андреевич", 4, 540);
-        Employee person5 = new Employee("Тютчев Фёдор Иванович", 3, 480);
-        Employee person6 = new Employee("Фет Афанасий Афанасьевич", 4, 345);
-        Employee person7 = new Employee("Бунина Анна Петровна ", 1, 243);
-        Employee person8 = null;
+        EmployeeBook employeeBook = new EmployeeBook();
+        employeeBook.creatingEmployee("Крылов И.А.", 1, 160);
+        employeeBook.creatingEmployee("Ломоносов М.В.", 2, 310);
+        employeeBook.creatingEmployee("Некрасов Н.А.", 3, 290);
+        employeeBook.creatingEmployee("Пушкин А.С.", 3, 180);
+        employeeBook.creatingEmployee("Тютчев Ф.И.", 1, 244);
+        employeeBook.creatingEmployee("Цветаева М.C.", 5, 330);
+        employeeBook.creatingEmployee("Пастернак Б.Л.", 1, 170);
+        employeeBook.creatingEmployee("Чуковский К.И.", 1, 280);
+        employeeBook.creatingEmployee("Берестов В.Д.", 2, 330);
+        employeeBook.creatingEmployee("Барто А.Л.", 5, 300);
+        employeeBook.creatingEmployee("Гогль Н.В.", 4, 200);
 
-        System.out.println(person1);
-        EmployeeBook.addEmployeeToList(person1);
+
+        System.out.println("Метод: addEmployeeToList");
+        employeeBook.addEmployeeToList();
+
+        System.out.println("Расчет средней зарплаты");
+        employeeBook.averageSalaryCalculator();
+
+        System.out.println("Метод:calculatorTaxes");
+        employeeBook.calculatorTaxes("PROPORTIONAL");
+        employeeBook.calculatorTaxes("PROGRESSIVE");
+
+        System.out.println("Метод: salaryIndex1");
+        employeeBook.salaryIndex1(1, 4);
+
+        System.out.println("Метод: firstEmployeeWithHighSalary");
+        employeeBook.firstEmployeeWithHighSalary(200, 5);
+
+        System.out.println("Метод: employeeWithSalaryWage");
+        employeeBook.employeeWithSalaryWage(300, 3);
+
 
     }
 }
